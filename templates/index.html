@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crypto-Mancer</title>
+    <link rel="icon" href="/static/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script defer type="module" src="/static/app.js"></script>
+    <meta name="theme-color" content="#0a0514" />
+</head>
+<body>
+    <div id="app-root">
+        <header class="cm-header">
+            <div class="cm-header__brand">
+                <span class="cm-brand__sigil">✦</span>
+                <h1 class="cm-brand__title">Crypto‑Mancer</h1>
+            </div>
+            <div class="cm-header__actions">
+                <input id="search-input" class="cm-input" type="text" placeholder="Scry a coin… (search)" />
+                <button id="search-btn" class="cm-btn">Cast</button>
+            </div>
+        </header>
+
+        <main class="cm-main">
+            <aside class="cm-sidebar">
+                <h2 class="cm-section__title">Watchlist</h2>
+                <ul id="watchlist" class="cm-watchlist"></ul>
+            </aside>
+            <section class="cm-content">
+                <div class="cm-toolbar">
+                    <div class="cm-toolbar__group">
+                        <label class="cm-label">Denomination</label>
+                        <select id="vs-currency" class="cm-select">
+                            <option value="usd" selected>USD</option>
+                            <option value="eur">EUR</option>
+                            <option value="gbp">GBP</option>
+                            <option value="jpy">JPY</option>
+                        </select>
+                    </div>
+                    <div class="cm-toolbar__group">
+                        <label class="cm-label">Top</label>
+                        <select id="per-page" class="cm-select">
+                            <option value="25">25</option>
+                            <option value="50" selected>50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="cards" class="cm-cards"></div>
+
+                <div id="drawer" class="cm-drawer hidden">
+                    <div class="cm-drawer__header">
+                        <h3 id="drawer-title">Coin</h3>
+                        <div class="cm-drawer__actions">
+                            <select id="range-select" class="cm-select">
+                                <option value="1" selected>24h</option>
+                                <option value="7">7d</option>
+                                <option value="30">30d</option>
+                                <option value="90">90d</option>
+                                <option value="365">1y</option>
+                                <option value="max">All</option>
+                            </select>
+                            <button id="drawer-minimize" class="cm-icon-btn" aria-label="Minimize">—</button>
+                            <button id="drawer-close" class="cm-icon-btn" aria-label="Close">✕</button>
+                        </div>
+                    </div>
+                    <div id="proj-legend" class="cm-proj-legend"></div>
+                    <div id="drawer-links" class="cm-drawer-links"></div>
+                    <div id="drawer-news" class="cm-drawer-news"></div>
+                    <div id="chart-container" class="cm-chart">
+                        <canvas id="price-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="cm-footer">
+            <span>© <span id="year"></span> Crypto‑Mancer · Arcana of the Markets</span>
+        </footer>
+    </div>
+</body>
+</html>
+
+
